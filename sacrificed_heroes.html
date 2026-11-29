@@ -25,6 +25,22 @@
 			<option>DEFENSE</option>
 			<option>LAST STAND</option>
 		</select>
+		<select id="select_years">
+			<option>ALL YEARS</option>
+			<option>YEAR 110</option>
+			<option>YEAR 111</option>
+			<option>YEAR 112</option>
+			<option>YEAR 113</option>
+			<option>YEAR 114</option>
+			<option>YEAR 115</option>
+			<option>YEAR 116</option>
+		</select>
+		<select id="select_missing">
+			<option>ALL MISSING ITEMS</option>
+			<option>MISSING NAME</option>
+			<option>MISSING YEAR</option>
+			<option>MISSING PLACE</option>
+		</select>
 		<script>
 			const sacrificedHeroes = [
 				"The Battle of Rostand's Fall | Ella | 110 | Seaside",
@@ -257,7 +273,7 @@
 			});
 			
 			// ------ Test12: Make selectBattles's LISTENER more readable ------
-			function showByBattles(herolist) {
+			function showByConditions(herolist) {
 				herolist.forEach((row, index) => {
 					const tr = document.createElement("tr");
 					const td_id = document.createElement("td");
@@ -274,22 +290,75 @@
 				// line of return is UNNEEDED
 			}
 			
-			// ------ Test11: Show different tables when changing ------
+			// ------ Test11: Show different tables when the battle is changing ------
 			const selectBattles = document.getElementById("select_battles");	
 			
 			selectBattles.addEventListener("change", () => {
 				tbody.innerHTML = "";
-				let currentValue = selectBattles.value;
-				if(currentValue === "THE FALL") {
-					showByBattles(battleOfFallenList);
-				}else if(currentValue === "DEFENSE") {
-					showByBattles(battleOfDefenseList);
-				}else if(currentValue === "LAST STAND") {
-					showByBattles(battleOfLastStandList);
+				let currentValueB = selectBattles.value;
+				if(currentValueB === "THE FALL") {
+					showByConditions(battleOfFallenList);
+				}else if(currentValueB === "DEFENSE") {
+					showByConditions(battleOfDefenseList);
+				}else if(currentValueB === "LAST STAND") {
+					showByConditions(battleOfLastStandList);
 				}else {
-					showByBattles(heroList);
+					showByConditions(heroList);
 				}
 			});
+			
+			// ------ Test13: Show different tables when the year is changing ------
+			const selectYears = document.getElementById("select_years");
+			
+			selectYears.addEventListener("change", () => {
+				tbody.innerHTML = "";
+				let currentValueY = selectYears.value;
+				if(currentValueY === "YEAR 110") {
+					showByConditions(battleOf110);
+				}else if(currentValueY === "YEAR 111") {
+					showByConditions(battleOf111);
+				}else if(currentValueY === "YEAR 112") {
+					showByConditions(battleOf112);
+				}else if(currentValueY === "YEAR 113") {
+					showByConditions(battleOf113);
+				}else if(currentValueY === "YEAR 114") {
+					showByConditions(battleOf114);
+				}else if(currentValueY === "YEAR 115") {
+					showByConditions(battleOf115);
+				}else if(currentValueY === "YEAR 116") {
+					showByConditions(battleOf116);
+				}else {
+					showByConditions(heroList);
+				}
+			});
+			
+			// ------ Test14: Show different tables with different missing items ------
+			const selectMissing = document.getElementById("select_missing");
+			
+			selectMissing.addEventListener("change", () => {
+				tbody.innerHTML = "";
+				let currentValueM = selectMissing.value;
+				console.log(currentValueM);
+				// Optimize the loop with switch-case
+				switch(currentValueM) {
+					case "MISSING NAME":
+						showByConditions(battleOfMissingName);
+						break;
+					case "MISSING YEAR":
+						showByConditions(battleOfMissingYear);
+						break;
+					case "MISSING PLACE":
+						showByConditions(battleOfMissingPlace);
+						break;
+					default:
+						showByConditions(battleOfMissingItems);
+						break;
+				}
+			});
+			
+			// ------ Test15: Show different tables with different sites ------
+			// function of getting the array is missing
+			// battleOfSites haven't be created yet in the former lines
 		</script>
 	</body>
 </html>
