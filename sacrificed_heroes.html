@@ -5,7 +5,7 @@
 		<title>Sacrificed Heroes</title>
 	</head>
 	<body>
-		<h1>SACRIFICED HEROS</h1>
+		<h1>NO SACRIFICE SHALL BE FORGOTTEN</h1>
 		<table id="tTable">
 			<thead>
 				<th>ID</th>
@@ -41,6 +41,10 @@
 			<option>MISSING YEAR</option>
 			<option>MISSING PLACE</option>
 		</select>
+		<footer style="text-align: center; padding: 10px; margin: 5px; color: white; background-color: black;">
+			Copyright © 156 The Tenth United City.
+		</footer>
+		
 		<script>
 			const sacrificedHeroes = [
 				"The Battle of Rostand's Fall | Ella | 110 | Seaside",
@@ -339,7 +343,7 @@
 				tbody.innerHTML = "";
 				let currentValueM = selectMissing.value;
 				console.log(currentValueM);
-				// Optimize the loop with switch-case
+				// Replace if-else with switch-case
 				switch(currentValueM) {
 					case "MISSING NAME":
 						showByConditions(battleOfMissingName);
