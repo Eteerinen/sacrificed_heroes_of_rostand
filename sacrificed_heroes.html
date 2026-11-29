@@ -256,6 +256,24 @@
 				}
 			});
 			
+			// ------ Test12: Make selectBattles's LISTENER more readable ------
+			function showByBattles(herolist) {
+				herolist.forEach((row, index) => {
+					const tr = document.createElement("tr");
+					const td_id = document.createElement("td");
+					td_id.textContent = index + 1;		// Add ID
+					tr.appendChild(td_id);
+					// Traverse a row with some cells
+					row.forEach(cell => {
+						const td = document.createElement("td");
+						td.textContent = cell;
+						tr.appendChild(td);
+					});
+					tbody.appendChild(tr);
+				});
+				// line of return is UNNEEDED
+			}
+			
 			// ------ Test11: Show different tables when changing ------
 			const selectBattles = document.getElementById("select_battles");	
 			
@@ -263,61 +281,13 @@
 				tbody.innerHTML = "";
 				let currentValue = selectBattles.value;
 				if(currentValue === "THE FALL") {
-					battleOfFallenList.forEach((row, indexF) => {
-						const tr = document.createElement("tr");
-						const td_id = document.createElement("td");
-						td_id.textContent = indexF + 1;		// Add ID
-						tr.appendChild(td_id);
-						// Traverse a row with some cells
-						row.forEach(cell => {
-							const td = document.createElement("td");
-							td.textContent = cell;
-							tr.appendChild(td);
-						});
-						tbody.appendChild(tr);
-					});
+					showByBattles(battleOfFallenList);
 				}else if(currentValue === "DEFENSE") {
-					battleOfDefenseList.forEach((row, indexF) => {
-						const tr = document.createElement("tr");
-						const td_id = document.createElement("td");
-						td_id.textContent = indexF + 1;		// Add ID
-						tr.appendChild(td_id);
-						// Traverse a row with some cells
-						row.forEach(cell => {
-							const td = document.createElement("td");
-							td.textContent = cell;
-							tr.appendChild(td);
-						});
-						tbody.appendChild(tr);
-					});
+					showByBattles(battleOfDefenseList);
 				}else if(currentValue === "LAST STAND") {
-					battleOfLastStandList.forEach((row, indexF) => {
-						const tr = document.createElement("tr");
-						const td_id = document.createElement("td");
-						td_id.textContent = indexF + 1;		// Add ID
-						tr.appendChild(td_id);
-						// Traverse a row with some cells
-						row.forEach(cell => {
-							const td = document.createElement("td");
-							td.textContent = cell;
-							tr.appendChild(td);
-						});
-						tbody.appendChild(tr);
-					});
+					showByBattles(battleOfLastStandList);
 				}else {
-					heroList.forEach((row, index1) => {
-						const tr = document.createElement("tr");
-						const td_id = document.createElement("td");
-						td_id.textContent = index1 + 1;		// ------ Test10: Add ID ------
-						tr.appendChild(td_id);
-						// Traverse a row with some cells
-						row.forEach(cell => {
-							const td = document.createElement("td");
-							td.textContent = cell;
-							tr.appendChild(td);
-						});
-						tbody.appendChild(tr);
-					});
+					showByBattles(heroList);
 				}
 			});
 		</script>
