@@ -8,6 +8,7 @@
 		<h1>SACRIFICED HEROS</h1>
 		<table id="tTable">
 			<thead>
+				<th>ID</th>
 				<th>BATTLEFIELD</th>
 				<th>THE FALLEN</th>
 				<th>THE YEAR</th>
@@ -18,6 +19,12 @@
 		<button id="btnVisibility">
 			<p id="pBtnVisibleText">HIDE THE FALLEN</p>
 		</button>
+		<select id="select_battles">
+			<option>BATTLES</option>
+			<option>THE FALL</option>
+			<option>DEFENSE</option>
+			<option>LAST STAND</option>
+		</select>
 		<script>
 			const sacrificedHeroes = [
 				"The Battle of Rostand's Fall | Ella | 110 | Seaside",
@@ -217,15 +224,18 @@
 			// ------ Test8: Link to Frontend: Traverse heroList ------
 			const tbody = document.getElementById("tBody");
 			
-			heroList.forEach(row => {
+			heroList.forEach((row, index1) => {
 				const tr = document.createElement("tr");
+				const td_id = document.createElement("td");
+				td_id.textContent = index1 + 1;		// ------ Test10: Add ID ------
+				tr.appendChild(td_id);
+				// Traverse a row with some cells
 				row.forEach(cell => {
 					const td = document.createElement("td");
 					td.textContent = cell;
 					tr.appendChild(td);
 				});
 				tbody.appendChild(tr);
-				// Add p_btn textcontent
 			});
 			
 			// ------ Test9: Show the table, or make it invisible ------
@@ -243,6 +253,71 @@
 					p_btn_visible.textContent = "SHOW THE FALLEN";
 					tbody.style.display = "block";
 					flag_visible = true;
+				}
+			});
+			
+			// ------ Test11: Show different tables when changing ------
+			const selectBattles = document.getElementById("select_battles");	
+			
+			selectBattles.addEventListener("change", () => {
+				tbody.innerHTML = "";
+				let currentValue = selectBattles.value;
+				if(currentValue === "THE FALL") {
+					battleOfFallenList.forEach((row, indexF) => {
+						const tr = document.createElement("tr");
+						const td_id = document.createElement("td");
+						td_id.textContent = indexF + 1;		// Add ID
+						tr.appendChild(td_id);
+						// Traverse a row with some cells
+						row.forEach(cell => {
+							const td = document.createElement("td");
+							td.textContent = cell;
+							tr.appendChild(td);
+						});
+						tbody.appendChild(tr);
+					});
+				}else if(currentValue === "DEFENSE") {
+					battleOfDefenseList.forEach((row, indexF) => {
+						const tr = document.createElement("tr");
+						const td_id = document.createElement("td");
+						td_id.textContent = indexF + 1;		// Add ID
+						tr.appendChild(td_id);
+						// Traverse a row with some cells
+						row.forEach(cell => {
+							const td = document.createElement("td");
+							td.textContent = cell;
+							tr.appendChild(td);
+						});
+						tbody.appendChild(tr);
+					});
+				}else if(currentValue === "LAST STAND") {
+					battleOfLastStandList.forEach((row, indexF) => {
+						const tr = document.createElement("tr");
+						const td_id = document.createElement("td");
+						td_id.textContent = indexF + 1;		// Add ID
+						tr.appendChild(td_id);
+						// Traverse a row with some cells
+						row.forEach(cell => {
+							const td = document.createElement("td");
+							td.textContent = cell;
+							tr.appendChild(td);
+						});
+						tbody.appendChild(tr);
+					});
+				}else {
+					heroList.forEach((row, index1) => {
+						const tr = document.createElement("tr");
+						const td_id = document.createElement("td");
+						td_id.textContent = index1 + 1;		// ------ Test10: Add ID ------
+						tr.appendChild(td_id);
+						// Traverse a row with some cells
+						row.forEach(cell => {
+							const td = document.createElement("td");
+							td.textContent = cell;
+							tr.appendChild(td);
+						});
+						tbody.appendChild(tr);
+					});
 				}
 			});
 		</script>
