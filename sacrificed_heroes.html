@@ -2,9 +2,10 @@
 <html>
 	<head>
 		<meta charset="utf-8">
-		<title>Sacrificed Heroes</title>
+		<title>The Fallen</title>
 	</head>
 	<body>
+		<!-- the epitaph -->
 		<h1>NO SACRIFICE SHALL BE FORGOTTEN</h1>
 		<table id="tTable">
 			<thead>
@@ -41,8 +42,18 @@
 			<option>MISSING YEAR</option>
 			<option>MISSING PLACE</option>
 		</select>
+		<select id="select_sites">
+			<option>ALL SITES</option>
+			<option>SEASIDE</option>
+			<option>HILLSIDE</option>
+			<option>EASTSIDE</option>
+			<option>WESTSIDE</option>
+			<option>NORTHSIDE</option>
+			<option>SOUTHSIDE</option>
+			<option>UNKNOWN SITE</option>
+		</select>
 		<footer style="text-align: center; padding: 10px; margin: 5px; color: white; background-color: black;">
-			Copyright © 156 The Tenth United City.
+			Copyright © 156 The Tenth United City. 🏛️
 		</footer>
 		
 		<script>
@@ -234,6 +245,56 @@
 			console.log("Undated: " + battleOfMissingYear);
 			console.log("Nowhere: " + battleOfMissingPlace);
 			
+			// ------ Functions Of Test15: Sites ------
+			const battleOfSeaside = [];
+			const battleOfHillside = [];
+			const battleOfEastside = [];
+			const battleOfWestside = [];
+			const battleOfNorthside = [];
+			const battleOfSouthside = [];
+			const battleOfUnknownSite = [];
+			
+			function groupBySites(herolist) {
+				for (let i = 0; i < herolist.length; i++) {
+					const site = herolist[i][3];
+					switch(site) {
+						case "Seaside": 
+							battleOfSeaside.push(herolist[i]);
+							break;
+						case "Hillside":
+							battleOfHillside.push(herolist[i]);
+							break;
+						case "East Side":
+							battleOfEastside.push(herolist[i]);
+							break;
+						case "West Side":
+							battleOfWestside.push(herolist[i]);
+							break;
+						case "North Side":
+							battleOfNorthside.push(herolist[i]);
+							break;
+						case "South Side":
+							battleOfSouthside.push(herolist[i]);
+							break;	
+						case "Unknown":
+							battleOfUnknownSite.push(herolist[i]);
+							break;
+					}
+				}
+			}
+			
+			console.log("------------------ Test 15 ------------------")
+			groupBySites(heroList);
+			console.log("Sea: " + battleOfSeaside);
+			console.log("East: " + battleOfEastside);
+			console.log("West: " + battleOfWestside);
+			console.log("North: " + battleOfNorthside);
+			console.log("South: " + battleOfSouthside);
+			console.log("Hill: " + battleOfHillside);
+			console.log("Unknown: " + battleOfUnknownSite);
+			
+			
+			
 			// ------ Test3: Test before checking missing datas ------
 			// HAVEN'T used || (OR OPERATOR) in my program yet
 			const testTruthy = "Eino";
@@ -277,6 +338,8 @@
 			});
 			
 			// ------ Test12: Make selectBattles's LISTENER more readable ------
+			// Remove the same codes in each listener
+			// Showing by every situations, this function is needed
 			function showByConditions(herolist) {
 				herolist.forEach((row, index) => {
 					const tr = document.createElement("tr");
@@ -361,8 +424,41 @@
 			});
 			
 			// ------ Test15: Show different tables with different sites ------
-			// function of getting the array is missing
-			// battleOfSites haven't be created yet in the former lines
+			const selectsites = document.getElementById("select_sites");
+			
+			selectsites.addEventListener("change", () => {
+				tbody.innerHTML = "";
+				let currentValueS = selectsites.value;
+				console.log(currentValueS);
+				switch(currentValueS) {
+					case "SEASIDE":
+						showByConditions(battleOfSeaside);
+						break;
+					case "HILLSIDE":
+						showByConditions(battleOfHillside);
+						break;
+					case "EASTSIDE":
+						showByConditions(battleOfEastside);
+						break;
+					case "WESTSIDE":
+						showByConditions(battleOfWestside);
+						break;
+					case "NORTHSIDE":
+						showByConditions(battleOfNorthside);
+						break;
+					case "SOUTHSIDE":
+						showByConditions(battleOfSouthside);
+						break;
+					case "UNKNOWN SITE":
+						showByConditions(battleOfUnknownSite);
+						break;
+					default:
+						showByConditions(heroList);
+						break;
+				}
+			});
+			
+			// ------ Test16: Fuzzy Query With More Than One Conditions ------
 		</script>
 	</body>
 </html>
